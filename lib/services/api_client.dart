@@ -98,7 +98,7 @@ class ApiClient {
     required String token,
   }) async {
     final response = await _client.post(
-      _uri('/api/v1/projects/'),
+      _uri('/api/v1/experience/'),
       headers: {..._jsonHeaders, 'Authorization': 'Token $token'},
       body: jsonEncode(experience.toJson()),
     );

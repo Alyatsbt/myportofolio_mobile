@@ -160,3 +160,52 @@ AI membantu mempercepat proses pengerjaan, terutama dalam memahami konsep dasar 
   1. Mengimplementasikan form Experience untuk menambahkan data pengalaman pada portfolio.
   2. Mengembangkan navigasi menuju form Experience dari halaman utama.
   3. Merapikan struktur komponen form Experience dengan membaginya ke dalam beberapa section serta menyesuaikan styling.
+
+
+---
+
+# Tugas 9
+
+### Pertanyaan Reflektif
+
+1. @JsonSerializable(fieldRename: FieldRename.snake) digunakan untuk mengotomatisasi konversi objek Dart ke JSON dan sebaliknya, sekaligus menyesuaikan penamaan atribut camelCase menjadi snake_case agar sesuai dengan serializer Django. Sementara itu, @JsonKey(includeToJson: false) memastikan atribut id tidak dikirim saat membuat data baru karena ID ditentukan oleh server. Pada model Experience, pendekatan ini mencegah kesalahan format atribut seperti startedAt yang seharusnya dikirim sebagai started_at.
+
+2. Future diinisialisasi dalam initState() agar request API hanya dijalankan ketika halaman pertama kali dibuat, bukan setiap kali build() dipanggil. Hal ini mencegah request berulang yang tidak diperlukan. Sementara itu, ApiException digunakan untuk memberikan informasi kegagalan request, seperti status code dan pesan error, sehingga aplikasi dapat menangani kondisi tertentu secara tepat, misalnya menampilkan SnackBar atau melakukan logout ketika menerima status 401.
+
+3. SessionAuthentication menggunakan session dan cookie browser sehingga lebih sesuai untuk aplikasi web, sedangkan TokenAuthentication menggunakan token pada HTTP header Authorization sehingga lebih sesuai untuk aplikasi mobile. Pada proyek ini, Flutter menggunakan TokenAuthentication karena tidak bergantung pada mekanisme session browser. Sementara itu, SessionAuthentication tetap diaktifkan agar autentikasi pada aplikasi web Django yang sudah dibangun sebelumnya tetap berfungsi.
+
+4. Job build menggunakan very_good_workflows untuk menjalankan code generation, pemeriksaan format kode (dart format), static analysis (flutter analyze), serta pengujian dan pemeriksaan test coverage. Job build_apk dijalankan setelah build berhasil untuk menghasilkan APK release dan mengunggahnya sebagai artifact app-release-apk. File *.g.dart dimasukkan ke .gitignore karena merupakan hasil generate otomatis, tetapi tetap dapat digunakan oleh CI karena proses build_runner dijalankan kembali sebelum pemeriksaan dan build aplikasi.
+
+### Progress Mingguan
+
+**Full commit history dapat dilihat pada repository Tugas 09.**
+
+- **29 November 2026:**
+1. Membuat model Experience menggunakan json_serializable.
+2. Mengimplementasikan GET dan POST endpoint Experience pada ApiClient.
+3. Mengintegrasikan autentikasi token pada pengiriman data.
+
+- **30 November 2026:**
+1. Mengintegrasikan data Experience dari Django ke Flutter.
+2. Mengembangkan halaman daftar dan detail Experience dengan loading, error handling, empty state, dan refresh.
+3. Mengintegrasikan Experience Form dengan backend melalui POST terautentikasi.
+4. Menambahkan penanganan ApiException, termasuk logout otomatis ketika menerima status 401.
+5. Mengintegrasikan halaman Experience dengan navigasi aplikasi dan LeftDrawer.
+
+### AI Disclosure
+
+AI digunakan sebagai alat bantu dalam memahami konsep dan mengembangkan integrasi backend pada aplikasi Flutter.
+
+Tools: ChatGPT
+
+Link: https://chatgpt.com/share/6b0da973-0500-83ec-9471-d35df4bdedba 
+
+Penggunaan:
+
+- Membantu memahami serialisasi JSON menggunakan json_serializable dan build_runner.
+- Membantu mengimplementasikan GET dan POST menggunakan ApiClient serta autentikasi token.
+- Membantu mengembangkan halaman daftar, detail, dan form Experience yang terintegrasi dengan Django REST Framework.
+- Membantu memahami FutureBuilder, RefreshIndicator, dan penanganan error menggunakan ApiException.
+- Membantu memahami konfigurasi GitHub Actions dan proses CI/CD untuk menghasilkan APK release.
+- Membantu melakukan troubleshooting selama proses integrasi dan pengujian aplikasi.
+- Setiap implementasi tetap ditinjau, disesuaikan dengan kebutuhan proyek, dan diuji secara langsung untuk memastikan fungsionalitasnya berjalan sesuai harapan.

@@ -33,13 +33,33 @@ class MyHomePage extends StatelessWidget {
       );
     } else if (item.name == 'Add Project') {
       if (!await ensureLoggedIn(context) || !context.mounted) return;
-      await navigator.push<void>(
-        MaterialPageRoute<void>(builder: (_) => const ProjectFormPage()),
+      final result = await navigator.push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => const ProjectFormPage(),
+        ),
       );
+      if (result == true && context.mounted) {
+        await navigator.push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => const ProjectListScreen(),
+          ),
+        );
+      }
     } else if (item.name == 'Add Experience') {
-      await navigator.push<void>(
-        MaterialPageRoute<void>(builder: (_) => const ExperienceFormPage()),
+      if (!await ensureLoggedIn(context) || !context.mounted) return;
+      final result = await navigator.push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => const ExperienceFormPage(),
+        ),
       );
+      if (result == true && context.mounted) {
+        // Buka ulang Experience List agar data terbaru terlihat.
+        await navigator.push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => const ExperienceListScreen(),
+          ),
+        );
+      }
     } else if (item.name == 'View Experiences') {
       await navigator.push<void>(
         MaterialPageRoute<void>(builder: (_) => const ExperienceListScreen()),

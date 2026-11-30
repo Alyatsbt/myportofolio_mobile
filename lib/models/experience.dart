@@ -32,10 +32,10 @@ class Experience {
   @JsonKey(defaultValue: false)
   final bool isOngoing;
 
-  @JsonKey(defaultValue: 0)
+  @JsonKey(includeToJson: false, defaultValue: 0)
   final int starCount;
 
-  @JsonKey(defaultValue: false)
+  @JsonKey(includeToJson: false, defaultValue: false)
   final bool isStarred;
 
   factory Experience.fromJson(Map<String, dynamic> json) =>

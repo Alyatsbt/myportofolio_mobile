@@ -69,7 +69,10 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.work_outline),
             title: const Text('Add Experience'),
-            onTap: () => open(const ExperienceFormPage()),
+            onTap: () async {
+              if (!await ensureLoggedIn(context) || !context.mounted) return;
+              open(const ExperienceFormPage());
+            },
           ),
           ListTile(
             leading: const Icon(Icons.work_history_outlined),
