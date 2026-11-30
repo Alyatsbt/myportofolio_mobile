@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/models/item_homepage.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
-import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/screens/project_form_screen.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
@@ -20,11 +21,8 @@ class MyHomePage extends StatelessWidget {
   final List<ItemHomepage> items = [
     ItemHomepage('View Projects', Icons.folder, Colors.blue),
     ItemHomepage('Add Project', Icons.add_circle, Colors.cyan),
-    ItemHomepage(
-      'Add Experience',
-      Icons.add_circle,
-      const Color.fromARGB(255, 78, 205, 144),
-    ),
+    ItemHomepage('Add Experience', Icons.add_circle, const Color.fromARGB(255, 78, 205, 144)),
+    ItemHomepage('View Experiences', Icons.work_history,Colors.green),
   ];
 
   Future<void> _handleItemTap(BuildContext context, ItemHomepage item) async {
@@ -41,6 +39,10 @@ class MyHomePage extends StatelessWidget {
     } else if (item.name == 'Add Experience') {
       await navigator.push<void>(
         MaterialPageRoute<void>(builder: (_) => const ExperienceFormPage()),
+      );
+    } else if (item.name == 'View Experiences') {
+      await navigator.push<void>(
+        MaterialPageRoute<void>(builder: (_) => const ExperienceListScreen()),
       );
     }
   }

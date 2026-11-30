@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
-import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/screens/project_form_screen.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
@@ -70,6 +71,14 @@ class LeftDrawer extends StatelessWidget {
             title: const Text('Add Experience'),
             onTap: () => open(const ExperienceFormPage()),
           ),
+          ListTile(
+            leading: const Icon(Icons.work_history_outlined),
+            title: const Text('View Experiences'),
+            onTap: () {
+              open(const ExperienceListScreen());
+            },
+          ),
+
           const Divider(),
           ListTile(
             leading: Icon(isLoggedIn ? Icons.logout : Icons.login),
