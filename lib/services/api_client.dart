@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/project.dart';
+import 'package:myportofolio_mobile/models/experience.dart';
 
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
@@ -70,6 +71,41 @@ class ApiClient {
     );
     _validate(response);
     return Project.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  Future<List<Experience>> getExperiences() async {
+    final response = await _client.get(
+      _uri('/api/v1/experience/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _validate(response);
+    final decoded = jsonDecode(response.body);
+    final List<dynamic> rows = switch (decoded) {
+      List<dynamic> list => list,
+      Map<String, dynamic> map when map['results'] is List =>
+        map['results'] as List<dynamic>,
+      _ => throw const FormatException(
+        'Format daftar experience tidak dikenali.',
+      ),
+    };
+    return rows
+        .map((row) => Experience.fromJson(row as Map<String, dynamic>))
+        .toList(growable: false);
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/projects/'),
+      headers: {..._jsonHeaders, 'Authorization': 'Token $token'},
+      body: jsonEncode(experience.toJson()),
+    );
+    _validate(response);
+    return Experience.fromJson(
+      jsonDecode(response.body) as Map<String, dynamic>,
+    );
   }
 
   Future<String> obtainToken(String username, String password) async {
